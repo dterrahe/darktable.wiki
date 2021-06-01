@@ -21,7 +21,7 @@ Different components that can be used in a shortcut are:
 - mouse moves (horizontal, vertical or diagonally)
 External devices (midi/gamepad) can provide different moves, for example knob turns or joystick moves. These will be registered even if no (keyboard or device) keys are pressed first.
 
-After a shortcut has been assigned this way, it will trigger a default action when it is used in non-mapping mode. For a scroll wheel move assigned to a slider, this means it will change the slider value. For a key assigned to a button, it will "press" the button. However, these defaults can be changed in the shortcuts configuration dialog. It opens when (left) clicking anywhere while in mapping mode. If you click on a mappable widget, it will filter all the shortcuts currently assigned to that widget.
+After a shortcut has been assigned this way, it will trigger a default action when it is used in non-mapping mode. For a scroll wheel move assigned to a slider, this means it will change the slider value. For a key assigned to a button, it will "press" the button. However, these defaults can be changed in the shortcuts configuration dialog. It opens when (left) clicking anywhere while in mapping mode. If you click on a mappable widget, it will filter all the shortcuts currently assigned to that widget. You can remove, or change, the filter by clicking on the selected action in the bottom half of the dialog.
 
 Now you can change 
 - The _speed_ of a scroll wheel turn (on a per widget basis; you can even use a negative value).
