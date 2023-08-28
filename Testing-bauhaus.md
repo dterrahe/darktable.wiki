@@ -10,7 +10,13 @@
     * right-click
     * enter
   * popup
-
+    * type
+    * arrow
+    * mouse click
+    * mouse move
+    * mouse drag
+    * esc
+    * enter
 ***
 * combo
   * widget
@@ -18,7 +24,19 @@
     * left-click+drag vertically
     * scroll
   * popup
+    * type
+    * arrow
+    * mouse click
+    * mouse move
+    * mouse drag
+    * esc
+    * enter
 ***
 * button
   * click
   * ctrl+click
+
+
+
+#popup
+mouse release after change/enter after change
