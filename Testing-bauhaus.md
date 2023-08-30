@@ -42,3 +42,4 @@
 mouse release after change/enter after change  
 right-click on collect when near top can make it slowly autoscroll down  
 combo clicking on already active item after opening combo does not close it
+if widget focused, space toggles button
