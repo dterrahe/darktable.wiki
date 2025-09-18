@@ -35,4 +35,31 @@ close darktable (and wait till the process has ended),
 replace the `shortcutsrc` file with the example provided here     xxxxx,
 restart.
 
-1. 
+Go to darkroom, module "Balance de couleur RVB"
+1. In the presets/hamburger menu there's a presets submenu "Couleur de base" which contains (at least) four entries. One is "Peau naturelle"
+2. Press the module reset button. Press "7". The toast should say:
+```
+  Balance de colour RVB:
+  Applique le préréglage « Couleur de base | Peau naturelle »
+```
+3. The title of the module will now also include the preset name
+`Balance de colour RVB . Couleur de base | Peau naturelle`
+4. Press "7" again. The first line of the toast now reads:
+`Balance de colour RVB Couleur de base | Peau naturelle :`
+5. Click on the shortcut mapping icon (next to preferences) and click on the header of Balance de colour RVB.
+The shortcuts/Raccourcis dialog opens. The bottom half should (at least) show
+```
+Dans la vue active
+   7    Modules de traitement/Balance de colour RVB/Préréglage/Couleur de base | Peau naturelle 
+```
+6. Select this shortcut. Press ctrl+V. Pasting in an editor should give:
+`dt.gui.action("iop/colorbalancergb/preset/_builtin_basic colorfulness | natural skin", 1,000, 0)`
+7. In the top half of the shortcuts dialog, click on the "Balance de colour RVB"
+Press shift+right arrow to expand the whole hierarchy of actions related to the module. It should look like below.
+
+[
+[
+[
+
+8. Click on Decalage/Teinte. Press ctrl+V. Pasting in an editor should give:
+`dt.gui.action("iop/colorbalancergb/offset/hue", "value", "edit", 1,000, 0)`
