@@ -1,0 +1,14 @@
+The darktable program contains a lot of text; labels, tooltips, dialogs etc etc. To allow translators to provide translations for hardcoded text in the program and for those translations to be used at run-time when showing the text to the user, it is necessary that those string literals are marked and converted in the code. Depending on the context, this needs to be done in different ways, so that the build process picks up those strings and collects them in .po(t) files.
+
+This is a string literal: "some text". Or maybe with some formatting codes to insert values: "an integer %d, a float %f and a string %s". When writing to the command line, using `dt_print`, we leave it as is, since that needs to be all in English.
+
+When directly using it in a gtk function that will show it on screen, we mark it for translation and immediately translate it. This is done with the `_()` macro. For example you can say `widget = gtk_label_new(_("label text"));`
+
+If you want to store the original string (because you may need the English version at some point), but mark it for translation so you'll be able to convert it later, you use `N_()`. For example `const gchar *label = N_("label text"); widget = gtk_label_new(_(label));`. Many darktable functions require marked but untranslated strings, because they internally use English but also need to show to the screen. For example `dt_bauhaus_widget_set_label(g->contrast, NULL, N_("contrast"));`. You can assign `N_` marked strings to constant arrays, for example, which is not possible with translated strings.
+
+When providing labels for iop parameter fields or enum values using the introspection markup `$DESCRIPTION: ` the strings are always implicitly marked for translation, so nothing needs to be added:
+```
+  float quantization; // $MIN: 0.0 $MAX: 2.0 $DEFAULT: 0.0 $DESCRIPTION: "mask quantization"
+```
+
+Sometimes the translation of a word depends on the context it is used in. For example "look" as a verb might in some languages translate differently from "a look". `_()` and `N_()` have variants that allow specifying the context; `C_("verb", "look")` and `NC_("verb", "look")`. In introspection `$DESCRIPTION`s, you can use the Gnome way of adding the context to a string with "|". So `$DESCRIPTION: "verb|look"`. As an aside, `N_()` in darktable uses this format internally to pass string _and_ context to functions. The standard `N_` would just drop the context, so the receiving function would have to assume it was always the same, requiring the same translation to be provides for many different "contexts", just in case one language would differentiate. A string that contains its own context can be translated with Q_()
