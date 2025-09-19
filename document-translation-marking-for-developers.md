@@ -27,50 +27,49 @@ Each of the use cases of translatable strings mentioned above have many examples
 
 If all translatable strings have been marked correctly before passing them to functions and if all the translations are up to date and if all the parts of the infrastructure that need to be aware of the different types of translatable/segmented strings handle them correctly, all will be dandy. But a common problem is that strings are translated too early (using `_()` instead of `N_()`). This will not be immediately obvious to an inexperienced developer, because they will still see a translated string in the UI as expected (at least, as soon as the translator has provided one; before that happens, the developer can't really distinguish between "translated" and "untranslated" anyway). But problems can arise when internally the _untranslated_ string is still required. This is for example the case for shortcuts. If those get translated too early, it means that key bindings will no longer connect if the program language gets switched in preferences, because the previously existing translated action can no longer be found. LUA code could also break or become language specific. So it is essential that functions like `dt_action_define(_iop)` (and `DT_IOP_SECTION_FOR_PARAMS`, `dt_bauhaus_widget_set_label`, `dt_iop_(toggle)button_new` etc.) get called using `N_()` marked names both for the label and the section.
 
-When the infrastructure is enhanced to deal with new functional requirements, it is a frequent occurrence that things break elsewhere. The developer working on a particular area now might not always consider (or be aware of) all the other areas that could be impacted by core changes. Or even know how those are _supposed_ to work. The below is trying to be an exhaustive list of all the things that need to be tested for breakage. If something you've worked on/fixed at some point is missing, please add it.
+When the infrastructure is enhanced to deal with new functional requirements, it is a frequent occurrence that things break elsewhere. The developer working on a particular area now might not always consider (or be aware of) all the other areas that could be impacted by core changes. Or even know how those are _supposed_ to work. The below is trying to be an exhaustive list of all the things that need to be tested for breakage. If something you've worked on/fixed at some point is missing, please add it to the end of the list (so the numbering does not change).
 
-Before testing,
-set the user interface language to French (in preferences/general),
-close darktable (and wait till the process has ended),
-replace the `shortcutsrc` file with the example provided here     xxxxx,
-restart.
+Before testing, go into preferences,
+In general, set the user interface language to French,
+In presets import these two files xxxx xxxx
+In shortcuts import this file xxxx
+Close darktable (and wait till the process has ended),
+Restart.
 
 Go to darkroom, module "Balance de couleur RVB"
 1. In the presets/hamburger menu there's a presets submenu "Couleur de base" which contains (at least) four entries. One is "Peau naturelle"
-2. Press the module reset button. Press "7". The toast should say:
-```
-  Balance de colour RVB:
-  Applique le préréglage « Couleur de base | Peau naturelle »
-```
-3. The title of the module will now also include the preset name
+0. Press the module reset button. Press "7". The toast should say:
+   ```
+   Balance de colour RVB:
+   Applique le préréglage « Couleur de base | Peau naturelle »
+   ```
+0. The title of the module will now also include the preset name
 `Balance de colour RVB . Couleur de base | Peau naturelle`
-4. Click on the presets (hamburger) button. The submenu "Couleur de base" should now be highlighter. Click on it. "Peau naturelle" should be highlighted and have a tick mark.
-4. Press "7" again. The first line of the toast now reads:
+0. Click on the presets (hamburger) button. The submenu "Couleur de base" should now be highlighter. Click on it. "Peau naturelle" should be highlighted and have a tick mark.
+0. Press "7" again. The first line of the toast now reads:
 `Balance de colour RVB Couleur de base | Peau naturelle :`
-5. Click on the shortcut mapping icon (next to preferences) and click on the header of Balance de colour RVB.
+0. Click on the shortcut mapping icon (next to preferences) and click on the header of Balance de colour RVB.
 The shortcuts/Raccourcis dialog opens. The bottom half should (at least) show
-```
-Dans la vue active
-   7    Modules de traitement/Balance de colour RVB/Préréglage/Couleur de base | Peau naturelle 
-```
-6. Select this shortcut. Press ctrl+V. Pasting in an editor should give:
+   ```
+   Dans la vue active
+      7    Modules de traitement/Balance de colour RVB/Préréglage/Couleur de base | Peau naturelle 
+   ```
+0. Select this shortcut. Press ctrl+V. Pasting in an editor should give:
 `dt.gui.action("iop/colorbalancergb/preset/_builtin_basic colorfulness | natural skin", 1,000, 0)`
-7. In the top half of the shortcuts dialog, click on the "Balance de colour RVB"
+0. In the top half of the shortcuts dialog, click on "Balance de colour RVB"
 Press shift+right arrow to expand the whole hierarchy of actions related to the module. It should look like below.
-
-[
-[
-[
-
-8. Click on Decalage/Teinte. Press ctrl+V. Pasting in an editor should give:
+   ```
+   (   )
+   ```
+0. Click on Decalage/Teinte. Press ctrl+V. Pasting in an editor should give:
 `dt.gui.action("iop/colorbalancergb/offset/hue", "value", "edit", 1,000, 0)`
-9. In Preferences/Préréglages, find and expand "Balance de colour RVB". Check that all presets have been translated. For example "Couleur de base | Peau naturelle"
-10. In darkroom, press the bottom left button "Accès rapide aux préréglages" and then "Gérer la liste des préréglages…". Expand "Balance de colour RVB" and select "Couleur de base | Peau naturelle"
-11. Press "Accès rapide aux préréglages" again and see it now has an entry for "Peau naturelle". The name includes the full current module name, so it might include the preset name twice if it is currently active. For example "Balance de colour RVB Couleur de base | Peau naturelle Couleur de base | Peau naturelle"
-12. Press the second button from bottom left "Accès rapide aux styles". Check that submenus are correctly generated and translated. For example 4 levels for "Darktable > Styles de boîtier > Canon > Générique"
-13. In the Styles module (by default only available in Lighttable) check that the same hierarchie is correctly displayed in a tree and translated.
-14. Expand Darktable > Styles de boîtier > Canon and select Générique. Click button "Éditer". Check that the title of the dialog "Modifier le style" contains the translated full style name. In the name field underneath, the style name is _not_ translated, because here the user can add (or remove) the `_l10n_` tags to mark segments of the name for translation. All the modules listed in the dialog should be translated (including any added active preset names)
-15. Press 8. 
-
+0. In Preferences/Préréglages, find and expand "Balance de colour RVB". Check that all presets have been translated. For example "Couleur de base | Peau naturelle"
+0. In darkroom, press the bottom left button "Accès rapide aux préréglages" and then "Gérer la liste des préréglages…". Expand "Balance de colour RVB" and select "Couleur de base | Peau naturelle"
+0. Press "Accès rapide aux préréglages" again and see it now has an entry for "Peau naturelle". The name includes the full current module name, so it might include the preset name twice if it is currently active. For example "Balance de colour RVB Couleur de base | Peau naturelle Couleur de base | Peau naturelle"
+0. Press the second button from bottom left "Accès rapide aux styles". Check that submenus are correctly generated and translated. For example 4 levels for "Darktable > Styles de boîtier > Canon > Générique"
+0. In the Styles module (by default only available in Lighttable) check that the same hierarchie is correctly displayed in a tree and translated.
+0. Expand Darktable > Styles de boîtier > Canon and select Générique. Click button "Éditer". Check that the title of the dialog "Modifier le style" contains the translated full style name. In the name field underneath, the style name is _not_ translated, because here the user can add (or remove) the `_l10n_` tags to mark segments of the name for translation. All the modules listed in the dialog should be translated (including any added active preset names)
+0. Press 8. 
 FIXME shortcut to lib module not working.
-16. Make a change to the module settings (via presets("hamburger")/Preferences..., add another item from the list). Open the presets menu again. You should now see "Mettre a jour le préréglage *single|Fabrikant*". Check it is translated.
+0. Make a change to the module settings (via presets("hamburger")/Preferences..., add another item from the list). Open the presets menu again. You should now see "Mettre a jour le préréglage *single|Fabrikant*". Check it is translated.
+
