@@ -71,6 +71,8 @@ Press shift+right arrow to expand the whole hierarchy of actions related to the 
    <img width="205" height="619" alt="image" src="https://github.com/user-attachments/assets/683f4b94-4c26-4d25-badb-947bd12c16ed" />
 0. Click on Decalage/Teinte. Press ctrl+V. Pasting in an editor should give:
 `dt.gui.action("iop/colorbalancergb/offset/hue", "value", "edit", 1,000, 0)`
+0. Type (without the quotes) "power epaule"[ENTER]. This should find the slider under AgX. Check that its section is translated to "Paramètres basique de la courbe". Press ctrl+V. Pasting in an editor should give:
+dt.gui.action("iop/agx/basic curve parameters/shoulder power", "value", "edit", 1,000, 0)
 0. Check that in export module, there is no subtree for "actionbutton" and that "start export" has been translated.
 0. In the Preferences/Préréglages tab, find and expand "Balance de colour RVB". Check that all presets have been translated. For example "Couleur de base | Peau naturelle"
 0. In darkroom, press the bottom left button "Accès rapide aux préréglages" and then "Gérer la liste des préréglages…". Expand "Balance de colour RVB" and select "Couleur de base | Peau naturelle"
