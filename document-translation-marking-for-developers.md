@@ -31,13 +31,15 @@ When the infrastructure is enhanced to deal with new functional requirements, it
 
 Before testing, go into preferences:
 - In general, set the user interface language to French
-- In presets import this file metadata_view__l10n_single__l10n_maker.dtpreset
 - In shortcuts import this file
   ```
   7=iop/colorbalancergb/preset/_builtin_basic colorfulness | natural skin
   8=lib/metadata_view/preset/_l10n_single|_l10n_maker
   9=global/styles/_l10n_darktable|_l10n_camera styles|Canon|_l10n_generic
   ```
+- Close preferences
+- In the hamburger/preferences of the "image information" module untick the first item (pellicule)
+- Save as new preset (hamburger/Nouveau Prereglage) with name "_l10n_single|_l10n_maker"
 - Close darktable (and wait till the process has ended)
 - Restart
 
@@ -82,5 +84,5 @@ dt.gui.action("iop/agx/basic curve parameters/shoulder power", "value", "edit", 
 0. Check in Tagging/Mots-cles module that the tag "darktable|style|Darktable|Styles de boîtier|Canon|Générique" has been translated and doesn't contain spaces around the |. You may have to toggle the "checkmark" button to see internal darktable tags.
 0. In the Styles module (by default only available in Lighttable) check that the same hierarchy is correctly displayed in a tree and translated.
 0. Expand Darktable > Styles de boîtier > Canon and select Générique. Click button "Éditer". Check that the title of the dialog "Modifier le style" contains the translated full style name. In the name field underneath, the style name is _not_ translated, because here the user can add (or remove) the `_l10n_` tags to mark segments of the name for translation. All the modules listed in the dialog should be translated (including any added active preset names)
-0. Expand the "Information de l'image" module. Press its reset button. Press 8. It should now only display filename and maker fields.
-0. Make a change to the module settings (via presets("hamburger")/Preferences..., add another item from the list). Open the presets menu again. You should now see "Mettre a jour le préréglage *single|Fabrikant*". Check it is translated.
+0. Expand the "Information de l'image" module. Press its reset button. Press 8. The first item (pellicule) in the view should now be hidden.
+0. Make a change to the module settings (via presets("hamburger")/Preferences..., remove another item from the list). Open the presets menu again. You should now see "Mettre a jour le préréglage *single|Fabrikant*". Check it is translated.
