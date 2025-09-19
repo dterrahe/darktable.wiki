@@ -44,6 +44,7 @@ Go to darkroom, module "Balance de couleur RVB"
 ```
 3. The title of the module will now also include the preset name
 `Balance de colour RVB . Couleur de base | Peau naturelle`
+4. Click on the presets (hamburger) button. The submenu "Couleur de base" should now be highlighter. Click on it. "Peau naturelle" should be highlighted and have a tick mark.
 4. Press "7" again. The first line of the toast now reads:
 `Balance de colour RVB Couleur de base | Peau naturelle :`
 5. Click on the shortcut mapping icon (next to preferences) and click on the header of Balance de colour RVB.
@@ -63,3 +64,13 @@ Press shift+right arrow to expand the whole hierarchy of actions related to the 
 
 8. Click on Decalage/Teinte. Press ctrl+V. Pasting in an editor should give:
 `dt.gui.action("iop/colorbalancergb/offset/hue", "value", "edit", 1,000, 0)`
+9. In Preferences/Préréglages, find and expand "Balance de colour RVB". Check that all presets have been translated. For example "Couleur de base | Peau naturelle"
+10. In darkroom, press the bottom left button "Accès rapide aux préréglages" and then "Gérer la liste des préréglages…". Expand "Balance de colour RVB" and select "Couleur de base | Peau naturelle"
+11. Press "Accès rapide aux préréglages" again and see it now has an entry for "Peau naturelle". The name includes the full current module name, so it might include the preset name twice if it is currently active. For example "Balance de colour RVB Couleur de base | Peau naturelle Couleur de base | Peau naturelle"
+12. Press the second button from bottom left "Accès rapide aux styles". Check that submenus are correctly generated and translated. For example 4 levels for "Darktable > Styles de boîtier > Canon > Générique"
+13. In the Styles module (by default only available in Lighttable) check that the same hierarchie is correctly displayed in a tree and translated.
+14. Expand Darktable > Styles de boîtier > Canon and select Générique. Click button "Éditer". Check that the title of the dialog "Modifier le style" contains the translated full style name. In the name field underneath, the style name is _not_ translated, because here the user can add (or remove) the `_l10n_` tags to mark segments of the name for translation. All the modules listed in the dialog should be translated (including any added active preset names)
+15. Press 8. 
+
+FIXME shortcut to lib module not working.
+16. Make a change to the module settings (via presets("hamburger")/Preferences..., add another item from the list). Open the presets menu again. You should now see "Mettre a jour le préréglage *single|Fabrikant*". Check it is translated.
