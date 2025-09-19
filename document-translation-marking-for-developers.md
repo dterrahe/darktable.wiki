@@ -29,12 +29,17 @@ If all translatable strings have been marked correctly before passing them to fu
 
 When the infrastructure is enhanced to deal with new functional requirements, it is a frequent occurrence that things break elsewhere. The developer working on a particular area now might not always consider (or be aware of) all the other areas that could be impacted by core changes. Or even know how those are _supposed_ to work. The below is trying to be an exhaustive list of all the things that need to be tested for breakage. If something you've worked on/fixed at some point is missing, please add it to the end of the list (so the numbering does not change).
 
-Before testing, go into preferences,
-In general, set the user interface language to French,
-In presets import these two files xxxx xxxx
-In shortcuts import this file xxxx
-Close darktable (and wait till the process has ended),
-Restart.
+Before testing, go into preferences:
+- In general, set the user interface language to French
+- In presets import this file metadata_view__l10n_single__l10n_maker.dtpreset
+- In shortcuts import this file
+  ```
+  7=iop/colorbalancergb/preset/_builtin_basic colorfulness | natural skin
+  8=lib/metadata_view/preset/_l10n_single|_l10n_maker
+  9=global/styles/_l10n_darktable|_l10n_camera styles|Canon|_l10n_generic
+  ```
+- Close darktable (and wait till the process has ended)
+- Restart
 
 Go to darkroom, module "Balance de couleur RVB"
 1. In the presets/hamburger menu there's a presets submenu "Couleur de base" which contains (at least) four entries. One is "Peau naturelle"
@@ -49,8 +54,8 @@ Go to darkroom, module "Balance de couleur RVB"
 0. Press "7" again. The first line of the toast now reads:
 `Balance de colour RVB Couleur de base | Peau naturelle :`
 0. Create a new preset (hamburger/Nouveau préréglage).
-Paste name "_l10n_basic colorfulness|_l10n_debug|   _l10n_draft    |   _l10n_lossy".
-Check that in the presets menu the user presets tree is not merged with the builtin presets tree (this test would be better if there was a separate translation for "basic colorfulness" rather than just as part of the builtin preset names) and that all 4 levels of subtrees are translated.
+Paste name "Couleur de base|_l10n_debug|   _l10n_draft    |   _l10n_lossy".
+Check that in the presets menu the user presets tree is not merged with the built-in presets tree and that all 4 levels of the subtree are translated.
 0. Move any of the sliders in the module. Open the presets/hamburger menu and check that "Mettre a jour le préréglage" item at the bottom shows the fully translated user preset name.
 0. Click on the shortcut mapping icon (next to preferences) and click on the header of Balance de colour RVB.
 The shortcuts/Raccourcis dialog opens. The bottom half should (at least) show
@@ -62,18 +67,18 @@ The shortcuts/Raccourcis dialog opens. The bottom half should (at least) show
 `dt.gui.action("iop/colorbalancergb/preset/_builtin_basic colorfulness | natural skin", 1,000, 0)`
 0. In the top half of the shortcuts dialog, click on "Balance de colour RVB"
 Press shift+right arrow to expand the whole hierarchy of actions related to the module. It should look like below.
-   ```
-   (   )
-   ```
+
+   <img width="205" height="619" alt="image" src="https://github.com/user-attachments/assets/683f4b94-4c26-4d25-badb-947bd12c16ed" />
 0. Click on Decalage/Teinte. Press ctrl+V. Pasting in an editor should give:
 `dt.gui.action("iop/colorbalancergb/offset/hue", "value", "edit", 1,000, 0)`
-0. In Preferences/Préréglages, find and expand "Balance de colour RVB". Check that all presets have been translated. For example "Couleur de base | Peau naturelle"
+0. Check that in export module, there is no subtree for "actionbutton" and that "start export" has been translated.
+0. In the Preferences/Préréglages tab, find and expand "Balance de colour RVB". Check that all presets have been translated. For example "Couleur de base | Peau naturelle"
 0. In darkroom, press the bottom left button "Accès rapide aux préréglages" and then "Gérer la liste des préréglages…". Expand "Balance de colour RVB" and select "Couleur de base | Peau naturelle"
 0. Press "Accès rapide aux préréglages" again and see it now has an entry for "Peau naturelle". The name includes the full current module name, so it might include the preset name twice if it is currently active. For example "Balance de colour RVB Couleur de base | Peau naturelle Couleur de base | Peau naturelle"
 0. Press the second button from bottom left "Accès rapide aux styles". Check that submenus are correctly generated and translated. For example 4 levels for "Darktable > Styles de boîtier > Canon > Générique"
-0. In the Styles module (by default only available in Lighttable) check that the same hierarchie is correctly displayed in a tree and translated.
+0. Press 9. Toast should show "Le style « Darktable > Styles de boîtier > Canon > Générique » est appliqué à l’image actuelle"
+0. Check in Tagging/Mots-cles module that the tag "darktable|style|Darktable|Styles de boîtier|Canon|Générique" has been translated and doesn't contain spaces around the |. You may have to toggle the "checkmark" button to see internal darktable tags.
+0. In the Styles module (by default only available in Lighttable) check that the same hierarchy is correctly displayed in a tree and translated.
 0. Expand Darktable > Styles de boîtier > Canon and select Générique. Click button "Éditer". Check that the title of the dialog "Modifier le style" contains the translated full style name. In the name field underneath, the style name is _not_ translated, because here the user can add (or remove) the `_l10n_` tags to mark segments of the name for translation. All the modules listed in the dialog should be translated (including any added active preset names)
-0. Press 8. 
-FIXME shortcut to lib module not working.
+0. Expand the "Information de l'image" module. Press its reset button. Press 8. It should now only display filename and maker fields.
 0. Make a change to the module settings (via presets("hamburger")/Preferences..., add another item from the list). Open the presets menu again. You should now see "Mettre a jour le préréglage *single|Fabrikant*". Check it is translated.
-
