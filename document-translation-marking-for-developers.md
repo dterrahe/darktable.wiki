@@ -55,7 +55,7 @@ Go to darkroom, module "Balance de couleur RVB"
 0. Click on the presets (hamburger) button. The submenu "Couleur de base" should now be highlighter. Click on it. "Peau naturelle" should be highlighted and have a tick mark.
 0. Press "7" again. The first line of the toast now reads:
 `Balance de colour RVB Couleur de base | Peau naturelle :`
-0. Create a new preset (hamburger/Nouveau préréglage).
+0. Move any of the sliders in the module. Create a new preset (hamburger/Nouveau préréglage).
 Paste name "Couleur de base|_l10n_debug|   _l10n_draft    |   _l10n_lossy".
 Check that in the presets menu the user presets tree is not merged with the built-in presets tree and that all 4 levels of the subtree are translated.
 0. Move any of the sliders in the module. Open the presets/hamburger menu and check that "Mettre a jour le préréglage" item at the bottom shows the fully translated user preset name.
